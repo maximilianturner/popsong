@@ -1,0 +1,16 @@
+numpy
+scipy
+pandas
+pyarrow
+pyyaml
+soundfile
+librosa==0.10.1
+openl3
+torch
+torchaudio
+stumpy
+scikit-learn
+hmmlearn
+faiss-cpu
+tqdm
+python-dotenv

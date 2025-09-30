@@ -1,0 +1,13 @@
+**/seed_raw/*
+**/seed_norm/*
+**/feed_raw/*
+**/feed_norm/*
+**/hls/*
+
+**/.venv/*
+
+# ./data/*
+# 1.0/data/*
+# 2.0/data/*
+# 1.0/.venv/*
+# 2.0/.venv/*

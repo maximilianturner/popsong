@@ -1,0 +1,70 @@
+feed:
+  raw_dir: /Users/max/pop_diary/PopSong/data/feed_raw
+  norm_dir:  /Users/max/pop_diary/PopSong/data/feed_norm
+  index_dir: ./index/feed
+  sr: 44100
+
+embeddings:
+  model: openl3
+  dim: 512
+  hop_s: 0.10
+
+hls:
+  dir: ./web/hls
+  segment_s: 4
+  list_size: 12
+
+compose:
+  target_tile_s: 16
+  prebuffer_tiles: 3
+  workers: 2
+
+ambient:
+  stretch_range: [0.95, 1.10]
+  pitch_semitones: [-3, 3]
+  granular_prob: 0.25
+  grain_ms: 80
+  grain_density: 8
+  conv_ir_dir: ../data/irs
+  conv_wet: 0.20
+  wet_mix: 0.35
+  drone_enable: true
+  drone_every_n_tiles: 2
+  drone_harmonics: [1,2,3,5]
+  drone_db: -18
+  scene_change_every: 16
+  log_tile: true
+
+scenes:
+  calm:
+    stretch_range: [0.97, 1.05]
+    pitch_semitones: [-2, 2]
+    granular_prob: 0.10
+    wet_mix: 0.25
+  lush:
+    stretch_range: [0.90, 1.15]
+    pitch_semitones: [-4, 4]
+    granular_prob: 0.35
+    wet_mix: 0.45
+
+ambient_long_arc:
+  enable: true
+  target_key: C       # or 0..11
+  mode: major         # or minor
+  alpha: 0.01         # smaller = slower pull toward home
+
+# attractor navigator (space-form)
+attractors:
+  count: 8
+  alpha: 0.06          # pull per tile toward target
+  cooldown_tiles: 24   # avoid repeating the same attractor too soon
+  repel: 0.15          # gentle push away from recent targets
+
+# noise-floor (all derived from FEED)
+noise_floor:
+  enable: true
+  mode: spectral       # or spectral
+  level_db: -16        # very subtle
+  grains: 2000         # granular mode
+  grain_ms: 30
+  density: 20

@@ -1,0 +1,34 @@
+feed:
+  raw_dir: /Users/max/pop_diary/PopSong/data/feed_raw
+  norm_dir:  /Users/max/pop_diary/PopSong/data/feed_norm
+  index_dir: ./index/feed
+  sr: 44100
+
+embeddings:
+  model: openl3
+  dim: 512
+  hop_s: 0.10
+
+hls:
+  dir: ./web/hls
+  segment_s: 4
+  list_size: 12
+
+compose:
+  target_tile_s: 16
+  prebuffer_tiles: 3
+  workers: 2
+
+embeddings: { model: openl3, dim: 512, hop_s: 0.10 }
+
+pad:
+  target_tile_s: 16
+  stretch_range: [0.95, 1.10]
+  pitch_semitones: [-2, 2]
+  conv_ir_dir: ./data/irs
+  conv_wet: 0.15
+
+perc:
+  micro_win_ms: 160
+  min_spacing_ms: 120
+  max_hits_per_file: 400

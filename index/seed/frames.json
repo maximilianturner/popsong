@@ -1,0 +1,11 @@
+{
+  "fast": false,
+  "hop_s": 0.25,
+  "sr": 22050,
+  "input_repr": "mel128",
+  "content_type": "music",
+  "embedding_size": 512,
+  "files": 28,
+  "rows": 27188,
+  "generated_at": 1759196241.5680299
+}

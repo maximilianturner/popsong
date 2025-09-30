@@ -1,0 +1,46 @@
+seed:
+  raw_dir:  ./data/seed_raw
+  norm_dir: ./data/seed_norm
+  frames_parquet: ./artifacts/seed/frames.parquet      # wherever the frames step wrote its output
+  sections_parquet: ./artifacts/seed/sections.parquet  # where you want the cut-point file to go
+  frame_hop_s: 0.1     # fallback if frames don’t have per-frame timestamps
+  sr: 44100
+
+artifacts:
+  dir: ./artifacts/seed
+
+frames:
+  # --- FAST MODE OVERRIDES (use for quick rebuilds) ---
+  fast: false                 # set true for quick iterations; set false for full
+  limit_files: 80            # cap how many seed tracks to process (None = all)
+  max_dur_s: 60              # only embed the first N seconds per file
+  sr: 22050                  # downsample (faster)
+  hop_s: 0.25                # fewer frames per second (faster)
+  input_repr: mel128         # smaller model front-end (faster)
+  embedding_size: 512        # keep 512 (6144 is much slower)
+  workers: 4                 # multiprocessing workers (tune to your CPU)
+  out_parquet_fast: ./artifacts/seed/frames.parquet
+
+sections:
+  max_cuts_per_track: 16
+
+embeddings:
+  model: openl3
+  dim: 512
+  hop_s: 0.10
+
+sections:
+  min_len_s: 1
+  method: ssm_spectral
+
+motifs:
+  window_s: 4.0  
+
+form:
+  n_section_clusters: 16
+  out_sections_parquet: ./artifacts/seed/form_sections.parquet
+
+timbre:
+  model: kde                # the density model to fit
+  features: mfcc+centroid   # free-form label, not strictly used in code
+  n_components: 16           # optional, how many PCA dims to keep
